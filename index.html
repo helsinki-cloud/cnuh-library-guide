@@ -257,12 +257,12 @@ const N = {
     links:[["사학연금 전자도서관","tp"],["전남광주통합특별시 교육청 전자도서관","jge"]],
     nexts:[["jnu","전남대학교 도서관 책 빌리기","library"]]},
 
-  ebook:{t:"전자책 보기",q:"전자책은 의학도서실 홈페이지에서 봅니다",steps:[
-    "병원 의학도서실 홈페이지에 접속합니다.",
-    "검색창에 보고 싶은 책 제목이나 주제어를 입력합니다.",
+  ebook:{t:"전자책 보기",q:"전자책은 PC와 모바일 앱에서 볼 수 있어요",steps:[
+    "PC: 병원 의학도서실 홈페이지에 로그인한 뒤 검색창에 책 제목이나 주제어를 입력합니다.",
     "검색 결과에서 eBook(전자책)을 골라 원문 보기를 누릅니다.",
-    "접속이 안 되거나 아이디·비밀번호를 모르면 이메일로 문의해 주세요."],
-    links:[["의학도서실 홈페이지","libHome"]],mail:"[도서실 문의] 전자책 이용"},
+    "모바일: ‘교보문고 디지털 도서관’ 앱에서 로그인하면 우리 기관이 소장한 eBook을 볼 수 있어요.",
+    "로그인이 안 되면 이메일로 문의해 주세요. 비밀번호를 초기화해 드립니다."],
+    login:true,links:[["의학도서실 홈페이지","libHome"]],mail:"[도서실 문의] 전자책 이용"},
 
   jnu:{t:"전남대 도서관 책",q:"지금 전남대학교에서 석사·박사 과정 중이신가요?",lead:"재학 여부에 따라 신청 방법이 달라요.",opts:[
     ["jnuStudent","네, 전남대 대학원(석사·박사) 재학 중이에요","졸업생은 해당되지 않아요","cap"],
@@ -304,8 +304,8 @@ const N = {
     warn:"원문복사 시스템은 저작권 보호 때문에 파일을 직접 저장할 수 없고 종이 인쇄만 허용됩니다. 그래서 인쇄한 뒤 다시 스캔해 보내 드리며, 원본 PDF보다 화질이 다소 떨어질 수 있어요.",
     links:[["원문복사 신청 페이지","ddsWrite"]],mail:"[원문복사 신청] 논문 타이틀"},
 
-  login:{t:"아이디·비밀번호",q:"로그인 방법은 안내 페이지에서 확인하세요",steps:[
-    "의학도서실 로그인 안내 페이지에서 아이디·비밀번호 확인 방법을 봅니다.",
+  login:{t:"아이디·비밀번호",q:"신행정사번으로 로그인할 수 있어요",steps:[
+    "아이디는 신행정사번(숫자 7자리), 초기 비밀번호는 ‘신행정사번123!@’입니다.",
     "로그인이 안 되면 이메일로 이름·부서·사번을 보내 주세요. 비밀번호를 초기화해 드립니다."],
     login:true,links:[["의학도서실 홈페이지","libHome"]],
     mail:"[도서실 계정 초기화 요청] 이름 / 부서 / 사번",nexts:[["check","로그인 후 구독 여부 확인하기","search"]]},
@@ -365,7 +365,7 @@ let cur="start";
 
 const optBtn=(o,small)=>`<button class="opt${small?" small":""}" type="button" data-go="${o[0]}"><span class="ico">${ic(o[3])}</span><span><b>${esc(o[1])}</b>${o[2]?`<span>${esc(o[2])}</span>`:""}</span><span class="arr">${ic("arrow")}</span></button>`;
 
-const credBox=()=>`<div class="cred"><p>${ic("key")}로그인 방법</p><a class="pill" href="${esc(CFG.loginHelp)}" target="_blank" rel="noopener">${ic("out")}로그인 안내 페이지 보기</a><small>로그인 방법은 안내 페이지를 참고해 주세요. 로그인이 안 되면 이메일로 문의해 주세요. 초기화해 드립니다.</small></div>`;
+const credBox=()=>`<div class="cred"><p>${ic("key")}로그인 방법</p><dl><dt>ID</dt><dd>신행정사번 <span>(숫자 7자리)</span></dd><dt>PW</dt><dd>신행정사번123!@ <span>(초기 비밀번호)</span></dd></dl><a class="pill" href="${esc(CFG.loginHelp)}" target="_blank" rel="noopener">${ic("out")}로그인 안내 페이지 보기</a><small>로그인이 안 되면 이메일로 문의해 주세요. 초기화해 드립니다.</small></div>`;
 function mailBox(sub){
   return `<div class="mail"><div class="hd"><small>이메일로 보내 주세요</small><strong>${esc(CFG.email)}</strong> <em>(나대식)</em></div>
   <div class="bd"><div class="subj">제목 예시<br><code>${esc(sub)}</code></div>
